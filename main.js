@@ -735,7 +735,11 @@
       if (section) section.scrollIntoView();
       else scrollTo(0, 0);
 
-      const landing = section ?? $(".top__name");
+      // At the top, focus goes to the bar itself and not to the name in it.
+      // A link that takes focus from a script gets the keyboard's box drawn
+      // round it in some browsers, even after a click. The bar draws nothing,
+      // and the next Tab still starts from the name.
+      const landing = section ?? $(".top");
       if (!landing) return;
       if (landing.tabIndex < 0 && !landing.hasAttribute("tabindex")) landing.setAttribute("tabindex", "-1");
       landing.focus({ preventScroll: true });
@@ -779,10 +783,10 @@
   // in the stylesheet), so the highlighter starts on a page that has settled.
   const fonts = document.fonts?.ready ?? Promise.resolve();
   Promise.race([fonts, new Promise((resolve) => setTimeout(resolve, 900))])
-    .then(() => setTimeout(() => safely("highlighter", marker), calm ? 0 : 480))
-    .finally(() => {
+    .then(() => setTimeout(() => {
+      safely("highlighter", marker);
       if (failed) document.documentElement.classList.remove("js");
-    });
+    }, calm ? 0 : 480));
 
   if (failed) document.documentElement.classList.remove("js");
 })();

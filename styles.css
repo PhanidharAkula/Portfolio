@@ -171,6 +171,28 @@ html.is-settled {
   scroll-behavior: smooth;
 }
 
+/* Dotted notebook paper. One sheet of faint dots is pinned to the window,
+   behind everything, and the page scrolls over it. The dots are a little
+   black at low strength, not a gray, so the same sheet shows as gray on the
+   white and as a deeper yellow on the contact block. */
+:root {
+  --dots: radial-gradient(circle, rgb(0 0 0 / 0.12) 1px, transparent 1.4px) 0 0 / 22px 22px;
+}
+
+/* The sheet is as tall as the window ever gets. On a phone the window grows
+   when the browser's bars slide away, and a sheet cut to the smaller size
+   would leave a strip without dots at the bottom for a moment. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  background: var(--dots);
+  pointer-events: none;
+}
+
 body {
   margin: 0;
   background: var(--paper);
@@ -543,7 +565,9 @@ a:focus-visible {
   top: 0;
   z-index: 10;
   padding-top: env(safe-area-inset-top);
-  background: var(--paper);
+  /* The bar is pinned to the same corner of the window as the sheet of dots,
+     so its own dots land exactly on the sheet's. */
+  background: var(--dots), var(--paper);
 }
 
 .top::after {
@@ -1291,7 +1315,6 @@ a:focus-visible {
   /* On yellow, the highlighter in hand is white. */
   --marker: var(--paper);
   position: relative;
-  isolation: isolate;
   margin-top: var(--space-scene);
   padding-bottom: max(2rem, env(safe-area-inset-bottom));
 }
@@ -1300,7 +1323,8 @@ a:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  /* Under the sheet of dots, so they carry on across the yellow. */
+  z-index: -2;
   background: var(--yellow);
   transform-origin: left center;
 }
@@ -1404,6 +1428,15 @@ a:focus-visible {
 @media print {
   @page {
     margin: 16mm;
+  }
+
+  /* No dots on paper. */
+  body::before {
+    display: none;
+  }
+
+  .top {
+    background: none;
   }
 
   :root {
