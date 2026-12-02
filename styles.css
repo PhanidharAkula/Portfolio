@@ -825,6 +825,21 @@ a:focus-visible {
   margin-top: 0.9rem;
 }
 
+/* One result set as a number with a small note under it, the way the count
+   under the Cityscape grid is. */
+.scene__text .scene__count {
+  margin-top: 1.25rem;
+  color: var(--graphite);
+}
+
+.scene__count .num {
+  margin-right: 0.1em;
+}
+
+.scene__text .scene__note {
+  margin-top: 0.4rem;
+}
+
 .links {
   margin-top: 0.5rem;
 }
@@ -841,7 +856,8 @@ a:focus-visible {
 
 /* Figures ------------------------------------------------------------------ */
 
-.fig figcaption {
+.fig figcaption,
+.scene__note {
   color: var(--graphite);
   font-size: var(--t-small);
   font-style: italic;
