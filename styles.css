@@ -176,7 +176,7 @@ html.is-settled {
    black at low strength, not a gray, so the same sheet shows as gray on the
    white and as a deeper yellow on the contact block. */
 :root {
-  --dots: radial-gradient(circle, rgb(0 0 0 / 0.12) 1px, transparent 1.4px) 0 0 / 22px 22px;
+  --dots: radial-gradient(circle, rgb(0 0 0 / 0.07) 1px, transparent 1.4px) 0 0 / 22px 22px;
 }
 
 /* The sheet is as tall as the window ever gets. On a phone the window grows
