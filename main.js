@@ -705,34 +705,8 @@
       show();
     };
 
-    // The new theme spreads out in a circle from the switch until it covers
-    // the window. Everything changes at once inside the circle: the page's
-    // own fades are held off meanwhile, so no link or highlight lags behind.
-    // Browsers that cannot draw a transition, and readers who ask for less
-    // motion, get the plain change.
     button.addEventListener("click", () => {
-      const next = current() === "dark" ? "light" : "dark";
-      if (calm || !document.startViewTransition) {
-        apply(next);
-        return;
-      }
-
-      const box = button.getBoundingClientRect();
-      const x = box.left + box.width / 2;
-      const y = box.top + box.height / 2;
-      const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-
-      root.classList.add("is-theming");
-      const change = document.startViewTransition(() => apply(next));
-      change.ready
-        .then(() => {
-          root.animate(
-            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
-            { duration: 600, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
-          );
-        })
-        .catch(() => {});
-      change.finished.finally(() => root.classList.remove("is-theming"));
+      apply(current() === "dark" ? "light" : "dark");
     });
 
     show();

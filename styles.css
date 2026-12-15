@@ -742,22 +742,6 @@ html:not(.js) .theme {
   display: none;
 }
 
-/* When the theme changes, the new one is drawn over the old in a circle that
-   grows from the switch (main.js). The browser's own crossfade is turned off
-   so the circle is the only motion, and while it runs nothing else on the
-   page fades, so the whole page inside the circle is already the new theme. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-.is-theming *,
-.is-theming *::before,
-.is-theming *::after {
-  transition: none !important;
-}
-
 /* The links in the bar are a spare set. They show only while neither the
    opening's links nor the contact block's are on screen, so the same link
    never appears twice in one view. Without scripting they simply stay. */
