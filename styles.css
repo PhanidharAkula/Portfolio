@@ -1,73 +1,86 @@
 /*
   phanidhar.dev
 
-  One typeface, black ink, white paper, and a pack of highlighters.
-  A highlight always means the same thing: this is the part worth reading.
-  Yellow is me. Each project has a color of its own, and keeps it wherever
-  it turns up on the page.
+  One typeface, black ink, white paper, and a pack of highlighters, in the
+  look of Lumi AI: Bricolage Grotesque, a warm yellow, pale grey panels and
+  plain white paper. A highlight always means the same thing: this is the
+  part worth reading. Yellow is me. Each project has a color of its own, and
+  keeps it wherever it turns up on the page.
+
+  There is a dark version: the page is black and the ink is white, and the
+  yellow stays the same yellow, with black words on it. It follows the
+  system until the reader picks one with the switch in the top bar.
 */
 
-/* Schibsted Grotesk, kept in the site folder so the page asks no other
-   server for it. One file holds every weight from 400 to 700, and a second
-   holds the italic. Both cover Latin letters, which is all the page uses. */
+/* Bricolage Grotesque, kept in the site folder so the page asks no other
+   server for it. One file holds every weight from 200 to 800, and its
+   optical-size axis draws the same letters plainer at reading sizes and with
+   more character in a headline. It has no italic of its own: the browser
+   slants the upright, as it does in Lumi. */
 @font-face {
-  font-family: "Schibsted Grotesk";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 200 800;
   font-display: swap;
-  src: url("assets/fonts/schibsted-grotesk.woff2") format("woff2");
+  src: url("assets/fonts/bricolage-grotesque.woff2") format("woff2");
 }
 
-@font-face {
-  font-family: "Schibsted Grotesk";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("assets/fonts/schibsted-grotesk-italic.woff2") format("woff2");
-}
-
-/* Stand-ins for Schibsted Grotesk while it loads. Each weight is resized to
+/* Stand-ins for Bricolage Grotesque while it loads. Each weight is resized to
    the real font's width and given its line metrics, so nothing moves when
-   the real one arrives. */
+   the real one arrives. (Measured against Arial on the page's own text.) */
 @font-face {
-  font-family: "Schibsted Fallback";
+  font-family: "Bricolage Fallback";
   font-weight: 400;
   src: local("Arial");
-  size-adjust: 104.2%;
-  ascent-override: 93.8%;
-  descent-override: 24.8%;
+  size-adjust: 92.4%;
+  ascent-override: 100.6%;
+  descent-override: 29.2%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Schibsted Fallback";
+  font-family: "Bricolage Fallback";
   font-weight: 500;
   src: local("Arial");
-  size-adjust: 105.7%;
-  ascent-override: 92.4%;
-  descent-override: 24.4%;
+  size-adjust: 93.9%;
+  ascent-override: 99%;
+  descent-override: 28.8%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Schibsted Fallback";
+  font-family: "Bricolage Fallback";
   font-weight: 600;
   src: local("Arial Bold"), local("Arial-BoldMT");
-  size-adjust: 99.7%;
-  ascent-override: 98%;
-  descent-override: 25.9%;
+  size-adjust: 89.2%;
+  ascent-override: 104.3%;
+  descent-override: 30.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Bricolage Fallback";
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 90.6%;
+  ascent-override: 102.6%;
+  descent-override: 29.8%;
   line-gap-override: 0%;
 }
 
 :root {
-  color-scheme: only light;
+  color-scheme: light;
 
+  /* Lumi AI's colors. */
   --paper: #fff;
+  --wash: #f4f5f8; /* panels, button faces, hover */
+  --rule: #e2e4e9; /* the occasional hairline */
   --ink: #000;
-  --graphite: #5b5b5b;
-  --fog: #ececec;
+  --ink-soft: #313337; /* ink, pressed or hovered */
+  --graphite: #61646b; /* secondary text */
+  --on-marker: #000; /* words on any highlight, by day or night */
 
-  --yellow: #ffe12a;
+  --yellow: #ffcc00;
   --pink: #ffa0cd;
   --green: #80f695;
   --blue: #84d6ff;
@@ -81,8 +94,17 @@
      paler one for letters that sit on black. */
   --pen: #002ede;
   --pen-pale: #8ab0fe;
+  /* The pen on anything light whichever way round the page is: a
+     highlight, the yellow block, a button filled under the pointer. */
+  --pen-ink: #002ede;
 
-  --font: "Schibsted Grotesk", "Schibsted Fallback", system-ui, sans-serif;
+  --font: "Bricolage Grotesque", "Bricolage Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Corners stay small and square-ish, as they always were here. */
+  --radius-control: 0.1875rem;
+
+  /* How tall the highlighter's band is, against the letters it covers. */
+  --band: 1.1em;
 
   --t-small: 0.9375rem;
   --t-body: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
@@ -102,9 +124,10 @@
 
 @supports (color: oklch(0% 0 0)) {
   :root {
-    --graphite: oklch(47% 0 0);
-    --fog: oklch(94% 0 0);
-    --yellow: oklch(91% 0.18 98);
+    --wash: oklch(0.969 0.007 265);
+    --rule: oklch(0.912 0.011 265);
+    --ink-soft: oklch(0.29 0.006 265);
+    --graphite: oklch(0.49 0.012 265);
     --pink: oklch(82% 0.13 352);
     --green: oklch(88% 0.17 148);
     --blue: oklch(84% 0.1 232);
@@ -112,6 +135,7 @@
     --violet: oklch(82% 0.11 300);
     --pen: oklch(44% 0.26 264);
     --pen-pale: oklch(76% 0.12 264);
+    --pen-ink: oklch(44% 0.26 264);
   }
 }
 
@@ -133,6 +157,59 @@
 
 .c-freelance {
   --marker: var(--violet);
+}
+
+/* The dark version: the same names with other values, so nothing that uses
+   a color has to know which way round the page is. It follows the system
+   unless the reader has picked one with the switch (data-theme). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #000;
+    --wash: #18181b;
+    --rule: #2c2c31;
+    --ink: #f6f6f7;
+    --ink-soft: #dcdce0;
+    --graphite: #a8a8ae;
+    --pen: #8ab0fe;
+    --pen-pale: #002ede;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #000;
+  --wash: #18181b;
+  --rule: #2c2c31;
+  --ink: #f6f6f7;
+  --ink-soft: #dcdce0;
+  --graphite: #a8a8ae;
+  --pen: #8ab0fe;
+  --pen-pale: #002ede;
+}
+
+@supports (color: oklch(0% 0 0)) {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --wash: oklch(0.2 0.004 285);
+      --rule: oklch(0.29 0.006 285);
+      --ink: oklch(0.97 0.002 285);
+      --ink-soft: oklch(0.89 0.004 285);
+      --graphite: oklch(0.72 0.008 285);
+      --pen: oklch(76% 0.12 264);
+      --pen-pale: oklch(44% 0.26 264);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --wash: oklch(0.2 0.004 285);
+    --rule: oklch(0.29 0.006 285);
+    --ink: oklch(0.97 0.002 285);
+    --ink-soft: oklch(0.89 0.004 285);
+    --graphite: oklch(0.72 0.008 285);
+    --pen: oklch(76% 0.12 264);
+    --pen-pale: oklch(44% 0.26 264);
+  }
 }
 
 /* A real spring, with a little overshoot, where the browser can do one. */
@@ -171,28 +248,6 @@ html.is-settled {
   scroll-behavior: smooth;
 }
 
-/* Dotted notebook paper. One sheet of faint dots is pinned to the window,
-   behind everything, and the page scrolls over it. The dots are a little
-   black at low strength, not a gray, so the same sheet shows as gray on the
-   white and as a deeper yellow on the contact block. */
-:root {
-  --dots: radial-gradient(circle, rgb(0 0 0 / 0.07) 1px, transparent 1.4px) 0 0 / 22px 22px;
-}
-
-/* The sheet is as tall as the window ever gets. On a phone the window grows
-   when the browser's bars slide away, and a sheet cut to the smaller size
-   would leave a strip without dots at the bottom for a moment. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto;
-  height: 100vh;
-  height: 100lvh;
-  z-index: -1;
-  background: var(--dots);
-  pointer-events: none;
-}
-
 body {
   margin: 0;
   background: var(--paper);
@@ -225,16 +280,26 @@ body {
   color: var(--pen-pale);
 }
 
-@media (hover: hover) {
-  .btn--ink:hover::selection,
-  .btn--ink:hover ::selection {
-    color: var(--pen);
-  }
+/* On anything light whichever way round the page is (a highlight, a button
+   filled under the pointer, a pressed button) the pen is the dark one. */
+.js mark.is-drawn::selection,
+.js mark.is-drawn ::selection,
+html:not(.js) mark::selection,
+.swipe.is-on::selection,
+.btn[aria-pressed="true"]::selection,
+.btn[aria-pressed="true"] ::selection,
+a[aria-current]::selection,
+.btn:active::selection,
+.btn:active ::selection {
+  color: var(--pen-ink);
 }
 
-.btn--ink:active::selection,
-.btn--ink:active ::selection {
-  color: var(--pen);
+@media (hover: hover) {
+  a:hover::selection,
+  .btn:hover::selection,
+  .btn:hover ::selection {
+    color: var(--pen-ink);
+  }
 }
 
 /* A picture is not text, so a drag across it leaves it be. */
@@ -264,9 +329,8 @@ ol {
 
 h2 {
   font-size: var(--t-title);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.1;
-  text-wrap: balance;
 }
 
 /* Italics are kept for two things: the names of journals, and the small
@@ -281,14 +345,6 @@ h3 {
   font-size: inherit;
   font-weight: 600;
   line-height: inherit;
-}
-
-/* No paragraph, job title, note or list ends on a single stranded word. */
-p,
-h3,
-dd,
-figcaption {
-  text-wrap: pretty;
 }
 
 img {
@@ -380,12 +436,12 @@ button {
    turns on and off, in the demos. */
 mark,
 .swipe {
-  color: inherit;
+  color: var(--on-marker);
   background-color: transparent;
   background-image: linear-gradient(var(--marker), var(--marker));
   background-repeat: no-repeat;
   background-position: 0 calc(50% + 0.02em);
-  background-size: 100% 1em;
+  background-size: 100% var(--band);
   margin-inline: -0.14em;
   padding-inline: 0.14em;
   border-radius: 0.07em;
@@ -394,13 +450,34 @@ mark,
 /* With scripting on, marks start undrawn and get swept in as you reach them. */
 .js mark,
 .swipe {
-  background-size: 0% 1em;
-  transition: background-size var(--dur, 480ms) var(--ease-marker) var(--delay, 0ms);
+  color: inherit;
+  background-size: 0% var(--band);
+  transition:
+    background-size var(--dur, 480ms) var(--ease-marker) var(--delay, 0ms),
+    color 140ms linear calc(var(--delay, 0ms) + 120ms);
 }
 
+/* At night the punctuation just after a highlight (a period, a comma) stays
+   light, so the stroke stops where the last letter does instead of running
+   on under it, where the light mark would vanish on the yellow. */
+:root[data-theme="dark"] mark {
+  padding-right: 0.04em;
+  margin-right: -0.04em;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) mark {
+    padding-right: 0.04em;
+    margin-right: -0.04em;
+  }
+}
+
+/* Words on a highlight are black whichever way round the page is. They
+   turn as the stroke reaches most of them. */
 .js mark.is-drawn,
 .swipe.is-on {
-  background-size: 100% 1em;
+  color: var(--on-marker);
+  background-size: 100% var(--band);
 }
 
 /* The claims in the opening sentence are links down to their proof. They
@@ -429,19 +506,22 @@ a {
   text-decoration: underline;
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.22em;
-  background: linear-gradient(var(--marker), var(--marker)) no-repeat var(--from, left) calc(50% + 0.02em) / 0% 1em;
-  transition: background-size 320ms var(--ease-out);
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat var(--from, left) calc(50% + 0.02em) / 0% var(--band);
+  transition: background-size 320ms var(--ease-out), color 160ms linear 60ms;
 }
 
+/* Under the highlighter the words turn black, as they do in a highlight. */
 @media (hover: hover) {
   a:hover {
-    background-size: 100% 1em;
+    color: var(--on-marker);
+    background-size: 100% var(--band);
   }
 }
 
 a:active,
 a:focus-visible {
-  background-size: 100% 1em;
+  color: var(--on-marker);
+  background-size: 100% var(--band);
 }
 
 /* Lists of links get a comfortable tap target without changing how they look. */
@@ -492,8 +572,8 @@ a:focus-visible {
   min-height: 2.75rem;
   padding: 0 1.05rem 0.06em;
   border: 0;
-  border-radius: 0.1875rem;
-  background: var(--fog);
+  border-radius: var(--radius-control);
+  background: var(--wash);
   color: var(--ink);
   font-size: var(--t-small);
   font-weight: 500;
@@ -524,9 +604,13 @@ a:focus-visible {
     background-size: 100% 100%;
   }
 
-  .btn--ink:hover {
-    color: var(--ink);
+  .btn:hover {
+    color: var(--on-marker);
   }
+}
+
+.btn[aria-pressed="true"] {
+  color: var(--on-marker);
 }
 
 .btn[aria-pressed="true"]::before {
@@ -543,7 +627,7 @@ a:focus-visible {
 }
 
 .btn--ink:active {
-  color: var(--ink);
+  color: var(--on-marker);
 }
 
 .btn--ink:active::before {
@@ -565,9 +649,7 @@ a:focus-visible {
   top: 0;
   z-index: 10;
   padding-top: env(safe-area-inset-top);
-  /* The bar is pinned to the same corner of the window as the sheet of dots,
-     so its own dots land exactly on the sheet's. */
-  background: var(--dots), var(--paper);
+  background: var(--paper);
 }
 
 .top::after {
@@ -575,7 +657,7 @@ a:focus-visible {
   position: absolute;
   inset: auto 0 0;
   height: 1px;
-  background: var(--fog);
+  background: var(--rule);
   opacity: 0;
   transition: opacity 200ms linear;
 }
@@ -607,7 +689,7 @@ a:focus-visible {
 
 .top__name {
   padding-block: 0.6rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -647,13 +729,75 @@ a:focus-visible {
 
   /* The section you are in wears the highlight, in that section's color. */
   .top__places a[aria-current] {
-    background-size: 100% 1em;
+    color: var(--on-marker);
+    background-size: 100% var(--band);
   }
 
   /* "Contact" already leads to the address, so the bar keeps only the resume. */
   .top__nav a[href^="mailto:"] {
     display: none;
   }
+}
+
+/* The light and dark switch, at the right-hand end of the bar. It shows the
+   theme it would switch to: a moon by day, a sun by night. Without scripting
+   it could do nothing, so it is not shown. */
+.theme {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme__sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme__moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme__sun {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme__moon {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .theme__sun {
+    display: block;
+  }
+}
+
+html:not(.js) .theme {
+  display: none;
+}
+
+/* When the theme changes, the new one is drawn over the old in a circle that
+   grows from the switch (main.js). The browser's own crossfade is turned off
+   so the circle is the only motion, and while it runs nothing else on the
+   page fades, so the whole page inside the circle is already the new theme. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.is-theming *,
+.is-theming *::before,
+.is-theming *::after {
+  transition: none !important;
 }
 
 /* The links in the bar are a spare set. They show only while neither the
@@ -673,16 +817,23 @@ a:focus-visible {
   transition-delay: 0s;
 }
 
-/* The very smallest phones need everything in the bar a little closer
-   together, and below that there is only room for the name and the resume. */
+/* On a phone the bar holds the name, the spare links and the light and dark
+   switch, so everything in it sits a little closer together. Below about 400
+   pixels there is only room for the name, the resume and the switch: the
+   email address is in the opening and the contact block anyway. */
+@media (max-width: 43.99rem) {
+  .top__inner {
+    column-gap: 1rem;
+  }
+}
+
 @media (max-width: 22rem) {
-  .top__inner,
   .top__nav {
     column-gap: 1rem;
   }
 }
 
-@media (max-width: 19.5rem) {
+@media (max-width: 24.99rem) {
   .top__nav a[href^="mailto:"] {
     display: none;
   }
@@ -921,11 +1072,7 @@ a:focus-visible {
 }
 
 .ask__notes .swipe {
-  transition: background-size var(--dur, 420ms) var(--ease-marker), color 200ms linear;
-}
-
-.ask__notes .swipe.is-on {
-  color: var(--ink);
+  transition: background-size var(--dur, 420ms) var(--ease-marker), color 140ms linear 100ms;
 }
 
 .ask figcaption {
@@ -989,7 +1136,7 @@ a:focus-visible {
 
 .city__grid i {
   aspect-ratio: 1;
-  background: var(--fog);
+  background: var(--rule);
   transform: scale(0.42);
   transition:
     transform 520ms var(--spring) var(--d, 0ms),
@@ -1076,7 +1223,6 @@ a:focus-visible {
 
 .when__head p {
   max-width: 36em;
-  text-wrap: balance;
 }
 
 /* Each sentence of the note holds together. They share a line when there is
@@ -1121,8 +1267,8 @@ a:focus-visible {
   height: 1.125rem;
   margin-bottom: 0.6rem;
   background:
-    linear-gradient(var(--fog), var(--fog)) right / 1px 100% no-repeat,
-    repeating-linear-gradient(to right, var(--fog) 0 1px, transparent 1px calc(100% / var(--years)));
+    linear-gradient(var(--rule), var(--rule)) right / 1px 100% no-repeat,
+    repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px calc(100% / var(--years)));
 }
 
 /* --a and --b are the first month and the month after the last, counted
@@ -1163,7 +1309,7 @@ a:focus-visible {
 }
 
 .c-school {
-  --bar: var(--fog);
+  --bar: var(--rule);
 }
 
 /* Time runs left to right at one speed for every bar, so a four-year
@@ -1328,9 +1474,16 @@ a:focus-visible {
 /* Contact: the last highlight is the whole block ----------------------- */
 
 .band {
-  /* On yellow, the highlighter in hand is white. */
-  --marker: var(--paper);
+  /* The block is yellow by day and by night, so everything on it keeps
+     black ink and white paper, and the highlighter in hand is white. */
+  --ink: #000;
+  --paper: #fff;
+  --graphite: #3a3b40;
+  --marker: #fff;
+  --pen: var(--pen-ink);
   position: relative;
+  isolation: isolate;
+  color: var(--ink);
   margin-top: var(--space-scene);
   padding-bottom: max(2rem, env(safe-area-inset-bottom));
 }
@@ -1339,8 +1492,7 @@ a:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  /* Under the sheet of dots, so they carry on across the yellow. */
-  z-index: -2;
+  z-index: -1;
   background: var(--yellow);
   transform-origin: left center;
 }
@@ -1393,7 +1545,7 @@ a:focus-visible {
 }
 
 .contact__email a.is-copied {
-  background-size: 100% 1em;
+  background-size: 100% var(--band);
 }
 
 .contact .actions {
@@ -1446,13 +1598,20 @@ a:focus-visible {
     margin: 16mm;
   }
 
-  /* No dots on paper. */
-  body::before {
-    display: none;
+  /* Paper is white: a page always prints dark on light. */
+  html:root[data-theme],
+  html:root:not([data-theme]) {
+    color-scheme: light;
+    --paper: #fff;
+    --wash: #f4f5f8;
+    --rule: #e2e4e9;
+    --ink: #000;
+    --graphite: #61646b;
+    --pen: #002ede;
   }
 
-  .top {
-    background: none;
+  .theme {
+    display: none;
   }
 
   :root {
@@ -1510,7 +1669,7 @@ a:focus-visible {
   }
 
   .js mark {
-    background-size: 100% 1em;
+    background-size: 100% var(--band);
   }
 
   .js .me img {

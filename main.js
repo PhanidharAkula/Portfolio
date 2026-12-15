@@ -680,6 +680,66 @@
   }
 
 
+  /* Light or dark. The page follows the system until the reader presses the
+     switch; from then on it remembers their choice (theme.js puts it back
+     before the next page is drawn). */
+  function themeSwitch() {
+    const button = $("[data-theme-switch]");
+    if (!button) return;
+    const root = document.documentElement;
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    const current = () => root.dataset.theme ?? (system.matches ? "dark" : "light");
+
+    const show = () => {
+      const dark = current() === "dark";
+      button.setAttribute("aria-label", dark ? "Switch to the light theme" : "Switch to the dark theme");
+      for (const meta of $$('meta[name="theme-color"]')) meta.content = dark ? "#000000" : "#ffffff";
+    };
+
+    const apply = (next) => {
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // A private window may refuse. The page still changes for this visit.
+      }
+      show();
+    };
+
+    // The new theme spreads out in a circle from the switch until it covers
+    // the window. Everything changes at once inside the circle: the page's
+    // own fades are held off meanwhile, so no link or highlight lags behind.
+    // Browsers that cannot draw a transition, and readers who ask for less
+    // motion, get the plain change.
+    button.addEventListener("click", () => {
+      const next = current() === "dark" ? "light" : "dark";
+      if (calm || !document.startViewTransition) {
+        apply(next);
+        return;
+      }
+
+      const box = button.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+      root.classList.add("is-theming");
+      const change = document.startViewTransition(() => apply(next));
+      change.ready
+        .then(() => {
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+            { duration: 600, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+          );
+        })
+        .catch(() => {});
+      change.finished.finally(() => root.classList.remove("is-theming"));
+    });
+
+    system.addEventListener?.("change", show);
+    show();
+  }
+
   /* The year in the footer follows the calendar. */
   function thisYear() {
     for (const year of $$("[data-year]")) year.textContent = new Date().getFullYear();
@@ -770,6 +830,7 @@
   safely("portrait", portrait);
   safely("hover sides", pointerSides);
   safely("footer year", thisYear);
+  safely("theme switch", themeSwitch);
   safely("smooth section links", glideLater);
   safely("always from the top", alwaysFromTheTop);
 
