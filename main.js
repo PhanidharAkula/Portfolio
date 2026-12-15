@@ -680,15 +680,14 @@
   }
 
 
-  /* Light or dark. The page follows the system until the reader presses the
-     switch; from then on it remembers their choice (theme.js puts it back
-     before the next page is drawn). */
+  /* Light or dark. The page opens light; the switch turns it dark and back,
+     and the choice is remembered (theme.js puts it back before the next page
+     is drawn). */
   function themeSwitch() {
     const button = $("[data-theme-switch]");
     if (!button) return;
     const root = document.documentElement;
-    const system = matchMedia("(prefers-color-scheme: dark)");
-    const current = () => root.dataset.theme ?? (system.matches ? "dark" : "light");
+    const current = () => root.dataset.theme ?? "light";
 
     const show = () => {
       const dark = current() === "dark";
@@ -736,7 +735,6 @@
       change.finished.finally(() => root.classList.remove("is-theming"));
     });
 
-    system.addEventListener?.("change", show);
     show();
   }
 

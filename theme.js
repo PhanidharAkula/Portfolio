@@ -1,6 +1,6 @@
 /* phanidhar.dev. Puts back the theme the reader picked with the switch in
    the top bar, before anything is drawn, so a dark page never opens white
-   first. With no choice saved the page follows the system. */
+   first. With no choice saved the page is light. */
 (function () {
   try {
     var theme = localStorage.getItem("theme");

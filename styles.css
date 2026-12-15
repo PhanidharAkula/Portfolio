@@ -8,8 +8,9 @@
   keeps it wherever it turns up on the page.
 
   There is a dark version: the page is black and the ink is white, and the
-  yellow stays the same yellow, with black words on it. It follows the
-  system until the reader picks one with the switch in the top bar.
+  yellow stays the same yellow, with black words on it. Every visitor
+  starts on the light page; the dark one is only ever a choice, made with
+  the switch in the top bar.
 */
 
 /* Bricolage Grotesque, kept in the site folder so the page asks no other
@@ -160,22 +161,8 @@
 }
 
 /* The dark version: the same names with other values, so nothing that uses
-   a color has to know which way round the page is. It follows the system
-   unless the reader has picked one with the switch (data-theme). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --paper: #000;
-    --wash: #18181b;
-    --rule: #2c2c31;
-    --ink: #f6f6f7;
-    --ink-soft: #dcdce0;
-    --graphite: #a8a8ae;
-    --pen: #8ab0fe;
-    --pen-pale: #002ede;
-  }
-}
-
+   a color has to know which way round the page is. It is only used when the
+   reader picks it with the switch (data-theme); the page opens light. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #000;
@@ -189,18 +176,6 @@
 }
 
 @supports (color: oklch(0% 0 0)) {
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --wash: oklch(0.2 0.004 285);
-      --rule: oklch(0.29 0.006 285);
-      --ink: oklch(0.97 0.002 285);
-      --ink-soft: oklch(0.89 0.004 285);
-      --graphite: oklch(0.72 0.008 285);
-      --pen: oklch(76% 0.12 264);
-      --pen-pale: oklch(44% 0.26 264);
-    }
-  }
-
   :root[data-theme="dark"] {
     --wash: oklch(0.2 0.004 285);
     --rule: oklch(0.29 0.006 285);
@@ -463,13 +438,6 @@ mark,
 :root[data-theme="dark"] mark {
   padding-right: 0.04em;
   margin-right: -0.04em;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) mark {
-    padding-right: 0.04em;
-    margin-right: -0.04em;
-  }
 }
 
 /* Words on a highlight are black whichever way round the page is. They
@@ -768,16 +736,6 @@ a:focus-visible {
 
 :root[data-theme="dark"] .theme__sun {
   display: block;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme__moon {
-    display: none;
-  }
-
-  :root:not([data-theme="light"]) .theme__sun {
-    display: block;
-  }
 }
 
 html:not(.js) .theme {
