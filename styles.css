@@ -662,6 +662,13 @@ a:focus-visible {
   white-space: nowrap;
 }
 
+/* The first name's highlight runs on through the space and stops right
+   where the surname starts, in either theme. */
+:root .top__name mark {
+  padding-right: 0;
+  margin-right: 0;
+}
+
 /* On a phone the spare links take the right-hand end of the bar, on one line. */
 .top__nav {
   margin-left: auto;
