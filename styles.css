@@ -669,6 +669,14 @@ a:focus-visible {
   margin-right: 0;
 }
 
+/* The name already wears its highlight, so pointing at it or tapping it
+   adds no fill. Keyboard focus still shows the fill and the ring. */
+.top__name:hover,
+.top__name:active:not(:focus-visible) {
+  color: inherit;
+  background-size: 0% var(--band);
+}
+
 /* On a phone the spare links take the right-hand end of the bar, on one line. */
 .top__nav {
   margin-left: auto;
